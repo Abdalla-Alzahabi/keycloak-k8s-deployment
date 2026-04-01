@@ -1,0 +1,26 @@
+name: keycloak-k8s-deployment
+runtime: go
+description: Deploy Keycloak on Kubernetes using Pulumi
+
+config:
+  kubernetes:namespace:
+    description: Kubernetes namespace for Keycloak
+    default: keycloak
+  keycloak:admin-username:
+    description: Keycloak admin username
+    default: admin
+  keycloak:admin-password:
+    description: Keycloak admin password
+    secret: true
+  keycloak:replicas:
+    description: Number of Keycloak replicas
+    default: 2
+  keycloak:image-tag:
+    description: Keycloak image tag
+    default: "24.0.1"
+  database:postgres-password:
+    description: PostgreSQL admin password
+    secret: true
+  cluster:enable-https:
+    description: Enable HTTPS/TLS
+    default: "true"
